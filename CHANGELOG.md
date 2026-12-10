@@ -1,6 +1,11 @@
 cookbook-rb-ips CHANGELOG
 ===============
 
+## 4.1.0
+
+  - manegron
+    - [73ba100] Watchdog: not during the install, max load proportional to the cpus
+
 ## 4.0.0
 
   - Miguel Negrón
