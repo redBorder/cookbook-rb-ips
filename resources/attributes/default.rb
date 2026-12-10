@@ -13,6 +13,10 @@ default['redborder']['ips']['insecure'] = true
 
 # common
 default[:redborder][:watchdog][:service] = 'watchdog'
+# watchdog max-load-1/5/15 = cpus * factor, never below the historic 24/18/15 (a fixed 24 is a lot for
+# 4 cpus and too little for 32)
+default['redborder']['watchdog']['load_per_cpu'] = { '1' => 6, '5' => 4, '15' => 3 }
+default['redborder']['watchdog']['min_load'] = { '1' => 24, '5' => 18, '15' => 15 }
 default[:redborder][:smtp][:service] = 'postfix'
 default[:redborder][:network] = {}
 default[:redborder][:network][:configure_routes] = false

@@ -14,9 +14,11 @@
 <%####################################################################### %>
 file			= /var/log/messages
 
-max-load-1		= 24
-max-load-5		= 18
-max-load-15		= 15
+<% factor = node['redborder']['watchdog']['load_per_cpu'] %>
+<% floor = node['redborder']['watchdog']['min_load'] %>
+max-load-1		= <%= [floor['1'].to_i, @cpus * factor['1'].to_i].max %>
+max-load-5		= <%= [floor['5'].to_i, @cpus * factor['5'].to_i].max %>
+max-load-15		= <%= [floor['15'].to_i, @cpus * factor['15'].to_i].max %>
 
 #min-memory		= 1
 #repair-binary		= 

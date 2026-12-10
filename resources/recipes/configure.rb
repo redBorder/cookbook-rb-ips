@@ -391,11 +391,12 @@ end
 
 template '/etc/watchdog.conf' do
   source 'watchdog.conf.erb'
+  variables(cpus: node['cpu'] && node['cpu']['total'] ? node['cpu']['total'].to_i : 1)
   owner 'root'
   group 'root'
   mode '0644'
   retries 2
-  notifies :restart, 'service[watchdog]'
+  notifies :restart, 'service[watchdog]', :delayed
 end
 
 template '/etc/watchdog.d/020-check-snort.sh' do
@@ -472,11 +473,15 @@ service 'bp_watchdog' do
   end
 end
 
+# Not during the first registration (rb_register_finish.sh writes sensor-installed.txt when it ends):
+# dnf, selinux and chef push the load far above max-load-1 and the watchdog rebooted the sensor in the
+# middle of the install. The first chef-client run after the registration enables and starts it.
 service 'watchdog' do
   service_name node['redborder']['watchdog']['service']
   ignore_failure true
   supports status: true, restart: true
   action([:start, :enable])
+  only_if { ::File.exist?('/etc/redborder/sensor-installed.txt') }
 end
 
 # service "chef-client" do
