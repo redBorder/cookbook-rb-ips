@@ -1,6 +1,14 @@
 cookbook-rb-ips CHANGELOG
 ===============
 
+## 4.2.0
+
+  - Miguel Negrón
+    - [0f82e1b] Merge pull request #111 from redBorder/improvement/#27550_add_redborder_logo_to_motd
+  - manegron
+    - [0f82e1b] Merge pull request #111 from redBorder/improvement/#27550_add_redborder_logo_to_motd
+    - [ab679d2] Add redborder logo and docs link to motd
+
 ## 4.1.0
 
   - manegron
