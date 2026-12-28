@@ -1,6 +1,13 @@
 cookbook-rb-ips CHANGELOG
 ===============
 
+## 4.2.1
+
+  - Miguel Negrón
+    - [2fe8ffd] Merge pull request #112 from redBorder/feature/sbom
+  - manegron
+    - [2fe8ffd] Generate the SBOM and the vulnerability report of each release
+
 ## 4.2.0
 
   - Miguel Negrón
