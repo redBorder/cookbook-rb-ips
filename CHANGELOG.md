@@ -1,6 +1,13 @@
 cookbook-rb-ips CHANGELOG
 ===============
 
+## 4.2.2
+
+  - Miguel Negrón
+    - [2cd6df1] Merge pull request #113 from redBorder/bugfix/#27960_sudoers_monitor
+  - manegron
+    - [a04072c] Remove the sudoers entries of redborder-monitor
+
 ## 4.2.1
 
   - Miguel Negrón
