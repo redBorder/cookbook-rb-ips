@@ -1,6 +1,13 @@
 cookbook-rb-ips CHANGELOG
 ===============
 
+## 4.2.5
+
+  - Miguel Negrón
+    - [9492bc2] Merge pull request #119 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [31f775a] Add the cookbook dependencies and the installed packages to the SBOM
+
 ## 4.2.4
 
   - Miguel Negrón
