@@ -1,6 +1,13 @@
 cookbook-rb-ips CHANGELOG
 ===============
 
+## 4.2.4
+
+  - Miguel Negrón
+    - [5e7b101] Merge pull request #118 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [9c0db0a] Update the pinned actions to their Node 24 versions
+
 ## 4.2.3
 
   - Miguel Negrón
