@@ -243,6 +243,9 @@ end
 snmp_config 'Configure snmp' do
   hostname node['hostname']
   cdomain node['redborder']['cdomain']
+  sensor_uuid node['redborder']['sensor_uuid']
+  cloud node['redborder']['cloud']
+  trap_sink node['ipaddress']
   if ips_services['snmp']
     action :add
   else
@@ -250,8 +253,8 @@ snmp_config 'Configure snmp' do
   end
 end
 
-rb_exporter_config 'Configure rb-exporter' do
-  if ips_services['redborder-exporter']
+rb_flow_agent_config 'Configure rb-flow-agent' do
+  if ips_services['redborder-flow-agent']
     action :add
   else
     action :remove
@@ -350,7 +353,18 @@ rbmonitor_config 'Configure redborder-monitor' do
   end
 end
 
+# Registration token of the hub cluster (generated per installation by
+# rb_configure_leader.sh). It is only used to enrol the satellite key. It lives in
+# rBglobal because proxies cannot read the passwords data bag.
+hub_registration = {}
+begin
+  hub_registration = data_bag_item('rBglobal', 'hub').to_hash
+rescue
+  hub_registration = {}
+end
+
 rbsat_config 'Configure redborder-satellite' do
+  auth_token hub_registration['registration_token'].to_s
   if ips_services['redborder-satellite']
     action [:add]
   else
@@ -377,11 +391,12 @@ end
 
 template '/etc/watchdog.conf' do
   source 'watchdog.conf.erb'
+  variables(cpus: node['cpu'] && node['cpu']['total'] ? node['cpu']['total'].to_i : 1)
   owner 'root'
   group 'root'
   mode '0644'
   retries 2
-  notifies :restart, 'service[watchdog]'
+  notifies :restart, 'service[watchdog]', :delayed
 end
 
 template '/etc/watchdog.d/020-check-snort.sh' do
@@ -414,7 +429,7 @@ if node['redborder']['ipsrules'] && node['redborder']['cloud']
     next unless command.start_with?('/bin/env BOOTUP=none /usr/lib/redborder/bin/rb_get_sensor_rules.sh ')
 
     execute "download_rules_#{groupid}" do
-      command "/usr/lib/rvm/bin/rvm ruby-2.7.5@global do /usr/lib/redborder/scripts/rb_get_sensor_rules_cloud.rb -c '#{command}' -u #{node['redborder']['ipsrules'][groupid]['uuid'].to_s}"
+      command "/usr/lib/rvm/bin/rvm ruby-3.4.11@global do /usr/lib/redborder/scripts/rb_get_sensor_rules_cloud.rb -c '#{command}' -u #{node['redborder']['ipsrules'][groupid]['uuid'].to_s}"
       ignore_failure true
       action :run
       notifies :create, "ruby_block[update_rule_timestamp_#{groupid}]", :immediately
@@ -458,11 +473,15 @@ service 'bp_watchdog' do
   end
 end
 
+# Not during the first registration (rb_register_finish.sh writes sensor-installed.txt when it ends):
+# dnf, selinux and chef push the load far above max-load-1 and the watchdog rebooted the sensor in the
+# middle of the install. The first chef-client run after the registration enables and starts it.
 service 'watchdog' do
   service_name node['redborder']['watchdog']['service']
   ignore_failure true
   supports status: true, restart: true
   action([:start, :enable])
+  only_if { ::File.exist?('/etc/redborder/sensor-installed.txt') }
 end
 
 # service "chef-client" do
@@ -484,7 +503,11 @@ rbcgroup_config 'Configure cgroups' do
 end
 
 rb_clamav_config 'Configure ClamAV' do
-  action :add
+  if ips_services['clamav']
+    action :add
+  else
+    action :remove
+  end
 end
 
 rb_chrony_config 'Configure Chrony' do

@@ -13,6 +13,10 @@ default['redborder']['ips']['insecure'] = true
 
 # common
 default[:redborder][:watchdog][:service] = 'watchdog'
+# watchdog max-load-1/5/15 = cpus * factor, never below the historic 24/18/15 (a fixed 24 is a lot for
+# 4 cpus and too little for 32)
+default['redborder']['watchdog']['load_per_cpu'] = { '1' => 6, '5' => 4, '15' => 3 }
+default['redborder']['watchdog']['min_load'] = { '1' => 24, '5' => 18, '15' => 15 }
 default[:redborder][:smtp][:service] = 'postfix'
 default[:redborder][:network] = {}
 default[:redborder][:network][:configure_routes] = false
@@ -53,7 +57,7 @@ default['redborder']['memory_services']['redborder-exporter'] = { 'count': 10, '
 default['redborder']['memory_services']['redborder-monitor']  = { 'count': 5, 'memory': 0 }
 default['redborder']['memory_services']['snortd']             = { 'count': 80, 'memory': 0 }
 default['redborder']['memory_services']['barnyard2'] = { 'count': 10, 'memory': 0 }
-default['redborder']['memory_services']['redborder-monitor'] = { 'count': 5, 'memory': 0, 'max_limit': 20000 }
+default['redborder']['memory_services']['redborder-monitor'] = { 'count': 5, 'memory': 0, 'max_limit': 500000 }
 default['redborder']['memory_services']['snmp'] = { 'count': 5, 'memory': 0, 'max_limit': 10000 }
 default['redborder']['memory_services']['snortd'] = { 'count': 10, 'memory': 0 }
 default['redborder']['memory_services']['redborder-satellite'] = { 'count': 10, 'memory': 0 }
@@ -63,7 +67,9 @@ default['redborder']['services'] = {}
 default['redborder']['services']['barnyard2'] = true
 default['redborder']['services']['chef-client'] = true
 default['redborder']['services']['chrony'] = true
-default['redborder']['services']['redborder-exporter'] = true
+default['redborder']['services']['clamav'] = false
+default['redborder']['services']['clamav-freshclam'] = false
+default['redborder']['services']['redborder-flow-agent'] = true
 default['redborder']['services']['firewall'] = true
 default['redborder']['services']['redborder-monitor'] = true
 default['redborder']['services']['rsyslog'] = true
@@ -74,8 +80,10 @@ default['redborder']['services']['redborder-satellite'] = true
 default['redborder']['systemdservices']['barnyard2'] = ['barnyard2']
 default['redborder']['systemdservices']['chef-client'] = ['chef-client']
 default['redborder']['systemdservices']['chrony'] = ['chronyd']
+default['redborder']['systemdservices']['clamav'] = ['clamd@scan']
+default['redborder']['systemdservices']['clamav-freshclam'] = ['clamav-freshclam']
 default['redborder']['systemdservices']['firewall'] = ['firewalld']
-default['redborder']['systemdservices']['redborder-exporter'] = ['rb-exporter']
+default['redborder']['systemdservices']['redborder-flow-agent'] = ['redborder-flow-agent']
 default['redborder']['systemdservices']['redborder-monitor'] = ['redborder-monitor']
 default['redborder']['systemdservices']['rsyslog'] = ['rsyslog']
 default['redborder']['systemdservices']['snmp'] = ['snmpd']

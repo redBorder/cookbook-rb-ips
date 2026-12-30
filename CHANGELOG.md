@@ -1,6 +1,118 @@
 cookbook-rb-ips CHANGELOG
 ===============
 
+## 4.2.5
+
+  - Miguel Negrón
+    - [9492bc2] Merge pull request #119 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [31f775a] Add the cookbook dependencies and the installed packages to the SBOM
+
+## 4.2.4
+
+  - Miguel Negrón
+    - [5e7b101] Merge pull request #118 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [9c0db0a] Update the pinned actions to their Node 24 versions
+
+## 4.2.3
+
+  - Miguel Negrón
+    - [97ac40b] Merge pull request #114 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [5e47d3f] Pin the CI tools and restrict the workflow token
+
+## 4.2.2
+
+  - Miguel Negrón
+    - [2cd6df1] Merge pull request #113 from redBorder/bugfix/#27960_sudoers_monitor
+  - manegron
+    - [a04072c] Remove the sudoers entries of redborder-monitor
+
+## 4.2.1
+
+  - Miguel Negrón
+    - [2fe8ffd] Merge pull request #112 from redBorder/feature/sbom
+  - manegron
+    - [2fe8ffd] Generate the SBOM and the vulnerability report of each release
+
+## 4.2.0
+
+  - Miguel Negrón
+    - [0f82e1b] Merge pull request #111 from redBorder/improvement/#27550_add_redborder_logo_to_motd
+  - manegron
+    - [0f82e1b] Merge pull request #111 from redBorder/improvement/#27550_add_redborder_logo_to_motd
+    - [ab679d2] Add redborder logo and docs link to motd
+
+## 4.1.0
+
+  - manegron
+    - [73ba100] Watchdog: not during the install, max load proportional to the cpus
+
+## 4.0.0
+
+  - Miguel Negrón
+    - [ed84c8a] Merge pull request #109 from redBorder/improvement/#27292_migrate_to_cinc
+  - manegron
+    - [ed84c8a] Merge pull request #109 from redBorder/improvement/#27292_migrate_to_cinc
+    - [fe8f393] Migrate to cinc
+
+## 3.2.0
+
+  - Miguel Negrón
+    - [b0dcf52] Merge pull request #108 from redBorder/improvement/#157_do_not_use_a_standard_auth_token
+  - manegron
+    - [b0dcf52] Merge pull request #108 from redBorder/improvement/#157_do_not_use_a_standard_auth_token
+    - [2d02dcc] Clean empty space
+    - [1abbd23] Pass the hub registration token from the passwords data bag to rbsat_config
+
+## 3.1.0
+
+  - nilsver
+    - [d09d436] Replace rb-exporter with rb-flow-agent
+    - [b2e063f] Require cookbook-rb-flow-agent
+    - [11b2e89] remove require
+
+## 3.0.1
+
+  - Jose Jimenez
+    - [39714de] Add new variable for proxy mode (#103)
+
+## 3.0.0
+
+  - Miguel Negrón
+    - [cb959f8] Merge pull request #101 from redBorder/improvement/#26884_remove_ruby_2_7_5
+  - manegron
+    - [cb959f8] Merge pull request #101 from redBorder/improvement/#26884_remove_ruby_2_7_5
+    - [77709f9] Merge branch 'development' into improvement/#26884_remove_ruby_2_7_5
+    - [aea5dfc] Remove ruby-2.7.5
+
+## 2.7.0
+
+  - Miguel Negrón
+    - [0315ba3] Merge pull request #100 from redBorder/improvement/#26867_reduce_chef_server_queries
+  - manegron
+    - [0315ba3] Merge pull request #100 from redBorder/improvement/#26867_reduce_chef_server_queries
+    - [26edebf] Reduce chef server queries
+
+## 2.6.3
+
+  - Miguel Negrón
+    - [b543f78] Merge pull request #99 from redBorder/improvement/#26794_disable_clamd_by_defaul
+  - manegron
+    - [b543f78] Merge pull request #99 from redBorder/improvement/#26794_disable_clamd_by_defaul
+    - [dbdbb13] Disable clamav by default
+
+## 2.6.2
+
+  - manegron
+    - [694700a] Increase max limit mem for redborder-monitor
+
+## 2.6.1
+
+  - manegron
+    - [61279a5] Upload cookbook only if opscode-erchef is active
+
 ## 2.6.0
 
   - Vimesa
