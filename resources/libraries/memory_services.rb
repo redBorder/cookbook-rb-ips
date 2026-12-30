@@ -5,7 +5,7 @@ module RbIps
       memory_services_size = 0
       memory_services_size_total = 0
       memlimit_found = false
-      sysmem_total_limitsless = nil
+      sysmem_total_limitsless = sysmem_total
 
       node['redborder']['memory_services'].each do |name, mem_s|
         if node['redborder']['services'][name] &&
@@ -34,7 +34,7 @@ module RbIps
         # assigning the limit of memory for this service
         node.default['redborder']['memory_services'][name]['memory'] = mem_s['max_limit']
         # now we have to take off the memory excluded from the total to recalculate memory wihout excluded services by limit
-        sysmem_total_limitsless = sysmem_total - mem_s['max_limit']
+        sysmem_total_limitsless -= mem_s['max_limit']
       end
 
       if memlimit_found
